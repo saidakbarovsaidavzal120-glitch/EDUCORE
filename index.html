@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EDUCORE — zamonaviy o'quv markazi boshqaruv tizimi. O'quvchilar, o'qituvchilar, davomat, baholar va to'lovlar bitta platformada." data-i18n-content="app.metaDescription" />
+  <title data-i18n="login.pageTitle">EDUCORE — Tizimga kirish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("educore.theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <!-- Brand / marketing panel -->
+    <section class="auth-brand">
+      <div class="brand">
+        <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <div class="brand-name">EDU<span>CORE</span></div>
+          <div class="brand-sub" data-i18n="app.tagline">O'quv markazi platformasi</div>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <span class="auth-eyebrow"><span class="dot"></span> <span data-i18n="login.eyebrow">Yangi avlod platformasi</span></span>
+        <h1 data-i18n-html="login.heroTitle">O'quv markazingizni <em>bitta tizimda</em> boshqaring</h1>
+        <p data-i18n="login.heroText">O'quvchilar, o'qituvchilar, davomat, baholar, to'lovlar va uy vazifalari — barchasi tez, aniq va zamonaviy interfeysda.</p>
+
+        <div class="auth-features">
+          <div class="auth-feature"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="login.feature1">Real vaqtdagi statistika va hisobotlar</span></div>
+          <div class="auth-feature"><i class="fa-solid fa-user-shield"></i> <span data-i18n="login.feature2">4 rol uchun alohida xavfsiz panel</span></div>
+          <div class="auth-feature"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="login.feature3">Barcha qurilmalarda mukammal ishlaydi</span></div>
+          <div class="auth-feature"><i class="fa-solid fa-bolt"></i> <span data-i18n="login.feature4">Bir necha soniyada davomat va to'lov nazorati</span></div>
+        </div>
+
+        <div class="auth-quote">
+          <div class="avatar c2">MT</div>
+          <div class="auth-quote-text">
+            <b data-i18n="login.quoteName">MARS IT o'quv markazi</b>
+            <span data-i18n="login.quoteText">EDUCORE bilan ma'muriy ishlar 60% ga qisqardi.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login form -->
+    <section class="auth-form-side">
+      <div class="auth-form-top">
+        <div class="lang-switch" id="langSwitch">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Tilni tanlash" data-i18n-aria="lang.switch" title="Tilni tanlash" data-i18n-title="lang.switch">
+            <span class="flag flag-uz" id="langFlag" aria-hidden="true"></span>
+            <span class="lang-code" id="langCode">UZ</span>
+            <i class="fa-solid fa-chevron-down lang-chev" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-panel lang-menu" id="langMenu" role="listbox" aria-labelledby="langBtn" hidden>
+            <button class="lang-option" type="button" role="option" data-lang="uz" aria-selected="true">
+              <span class="flag flag-uz" aria-hidden="true"></span>
+              <span class="lang-option-text"><span>O'zbekcha</span><small>UZ</small></span>
+              <i class="fa-solid fa-check check" aria-hidden="true"></i>
+            </button>
+            <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
+              <span class="flag flag-ru" aria-hidden="true"></span>
+              <span class="lang-option-text"><span>Русский</span><small>RU</small></span>
+              <i class="fa-solid fa-check check" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Mavzuni almashtirish" data-i18n-aria="login.theme" title="Mavzuni almashtirish" data-i18n-title="login.theme">
+          <i class="fa-solid fa-moon moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun sun" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="auth-form-head">
+        <h2><span data-i18n="login.welcome">Xush kelibsiz</span> <span class="wave" aria-hidden="true">👋</span></h2>
+        <p data-i18n="login.subtitle">Hisobingizga kirish uchun ma'lumotlarni kiriting.</p>
+      </div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="auth-error" id="loginError" role="alert">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          <span id="loginErrorText" data-i18n="login.error">Login yoki parol noto'g'ri.</span>
+        </div>
+
+        <div class="field">
+          <label for="loginInput" data-i18n="login.emailLabel">Email yoki login</label>
+          <div class="input-icon">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            <input class="input" id="loginInput" name="login" type="text" autocomplete="username" placeholder="admin@educore.uz" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">
+            <span data-i18n="login.password">Parol</span>
+            <button type="button" class="field-link" id="forgotBtn" data-i18n="login.forgot">Parolni unutdingizmi?</button>
+          </label>
+          <div class="auth-password-wrap">
+            <input class="input" id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Parolni ko'rsatish" data-i18n-aria="login.showPassword" title="Parolni ko'rsatish" data-i18n-title="login.showPassword">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row">
+          <label class="checkbox-row">
+            <input type="checkbox" id="rememberInput" checked />
+            <span data-i18n="login.remember">Eslab qolish</span>
+          </label>
+          <span class="chip plain"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="login.secure">Xavfsiz kirish</span></span>
+        </div>
+
+        <button class="btn btn-primary btn-block auth-submit" id="submitBtn" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label" data-i18n="login.submit">Tizimga kirish</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="divider"><span data-i18n="login.demo">DEMO HISOBLAR</span></div>
+
+      <div class="demo-block">
+        <div class="demo-grid" id="demoAccounts">
+          <button type="button" class="demo-account" data-role="admin" data-login="admin@educore.uz" data-password="admin123">
+            <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+            <span><span class="demo-acc-name" data-i18n="common.admin">Administrator</span><span class="demo-acc-role">admin@educore.uz</span></span>
+          </button>
+          <button type="button" class="demo-account" data-role="teacher" data-login="teacher@educore.uz" data-password="teacher123">
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+            <span><span class="demo-acc-name" data-i18n="role.teacher">O'qituvchi</span><span class="demo-acc-role">teacher@educore.uz</span></span>
+          </button>
+          <button type="button" class="demo-account" data-role="student" data-login="student@educore.uz" data-password="student123">
+            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+            <span><span class="demo-acc-name" data-i18n="role.student">O'quvchi</span><span class="demo-acc-role">student@educore.uz</span></span>
+          </button>
+          <button type="button" class="demo-account" data-role="parent" data-login="parent@educore.uz" data-password="parent123">
+            <i class="fa-solid fa-people-roof" aria-hidden="true"></i>
+            <span><span class="demo-acc-name" data-i18n="role.parent">Ota-ona</span><span class="demo-acc-role">parent@educore.uz</span></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="auth-foot-note"><span data-i18n="login.demoHint">Demo hisobni tanlang — login va parol avtomatik to'ldiriladi.</span><br />© 2026 <b>EDUCORE</b> Technologies.</p>
+    </section>
+  </main>
+
+  <!-- Forgot password dialog -->
+  <div class="modal-layer hidden" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <div class="confirm-icon info"><i class="fa-solid fa-key" aria-hidden="true"></i></div>
+        <div>
+          <h3 id="forgotTitle" data-i18n="login.forgotTitle">Parolni tiklash</h3>
+        </div>
+        <button class="icon-btn modal-close" id="forgotClose" type="button" aria-label="Yopish" data-i18n-aria="common.close" title="Yopish" data-i18n-title="common.close">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" data-i18n="login.forgotMessage">Demo muhitida parolni tiklash o'chirilgan. Quyidagi demo hisoblardan foydalaning yoki administratorga murojaat qiling.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="forgotOk" type="button" data-i18n="common.close">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/seed.js"></script>
+  <script src="js/core/i18n-data.js"></script>
+  <script src="js/core/i18n.js"></script>
+  <script src="js/core/domain.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/auth-page.js"></script>
+</body>
+</html>
